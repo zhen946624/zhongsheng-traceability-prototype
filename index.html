@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="库存追溯码交互原型与操作说明">
+    <title>追溯码 · 原型与交互说明</title>
+    <script type="module" crossorigin src="/zhongsheng-traceability-prototype/assets/directory-Dn3-2q3v.js"></script>
+    <link rel="modulepreload" crossorigin href="/zhongsheng-traceability-prototype/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/zhongsheng-traceability-prototype/assets/pharmacy-test-codes-Di7jF_Fx.js">
+    <link rel="stylesheet" crossorigin href="/zhongsheng-traceability-prototype/assets/directory-DSjbSdem.css">
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="directory">
+        <p class="directory-heading">页面目录</p>
+        <nav aria-label="原型目录">
+          <details open>
+            <summary>库存</summary>
+            <a href="#traceability" data-view="stock-trace" aria-current="page">追溯码</a>
+            <a href="#traceability-settings" data-view="trace-settings">追溯码设置</a>
+          </details>
+          <a class="directory-module" href="#pharmacy" data-view="pharmacy">药房</a>
+          <a class="directory-module" href="#inbound-orders" data-view="inbound-orders">入库单</a>
+          <a class="directory-module" href="#drug-catalog" data-view="drug-catalog">药品目录</a>
+        </nav>
+      </aside>
+
+      <main class="prototype" id="traceability" aria-label="交互原型">
+        <iframe src="./prototype.html" title="工作站交互原型"></iframe>
+      </main>
+
+      <aside class="notes" aria-labelledby="notes-title">
+        <header class="notes-header">
+          <h2 id="notes-title">交互说明</h2>
+          <button type="button" aria-expanded="true" aria-controls="notes-body">收起</button>
+        </header>
+        <div class="notes-body" id="notes-body">
+          <div data-notes="stock-trace">
+            <section>
+              <h3>页面入口</h3>
+              <p>在库存模块中，「追溯码」位于「装斗记录」之后。打开原型时默认选中「库存追溯码」。</p>
+            </section>
+            <section>
+              <h3>搜索追溯码</h3>
+              <p>输入「甘草片」可查看候选浮框。候选项展示商品编码、名称、规格、生产厂家、产地、库存和备注。可点击候选项，也可用方向键选中后按回车。</p>
+              <p>追溯码和条形码可直接点击「搜索」或按回车查询。</p>
+              <p>点击输入框右侧的 ×，会清空关键词和查询结果，并恢复初始查询提示。</p>
+              <dl class="examples">
+                <div><dt>药名</dt><dd>甘草片、阿司匹林</dd></div>
+                <div><dt>条形码</dt><dd>6900000000012</dd></div>
+                <div><dt>追溯码</dt><dd>12345678900000000001</dd></div>
+              </dl>
+            </section>
+            <section>
+              <h3>状态与查询结果</h3>
+              <p>查询当前药品下所有批次的在库数量及出库数量(按动作显示多条)。</p>
+              <p>列表默认按动作发生时间由近到远显示。</p>
+              <p>查询后，上方左侧显示药名、规格和生产厂家，右侧显示在库和已出库数量。「甘草片」两项数量均为 0，下方显示「暂无追溯码记录」。</p>
+              <p>搜索「阿司匹林」可看到在库和已出库各 1 条。点击对应状态可筛选，重新搜索会清除状态筛选。</p>
+              <p>结果显示追溯码、状态、剩余量、所在批次、生产批号、入库时间、有效日期、入库单号、最近动作及动作发生时间。</p>
+              <p>「最近动作」包括采购入库、调拨入库、盘盈入库、发药出库、门诊发药、门诊退药、零售发药、零售退药、领用出库、调拨出库、报损出库、盘亏出库和退货出库。</p>
+            </section>
+            <section>
+              <h3>追溯码设置</h3>
+              <p>可在左侧目录或原型顶部切换到「追溯码设置」。</p>
+            </section>
+          </div>
+          <div data-notes="trace-settings" hidden>
+            <section>
+              <h3>默认状态</h3>
+              <p>首次打开时，所有复选框和单选项均未勾选。</p>
+            </section>
+            <section>
+              <h3>采集场景</h3>
+              <p>勾选「发药采集」后，自动选中「发药时触发」。取消「发药采集」时，自动清除「发药时触发」。</p>
+              <p>勾选「入库采集」后，入库单药品明细显示「追溯码」列，录码可选。进一步勾选「采购入库必须全量采集追溯码」后，逐条药品明细校验追溯码条数。取消「入库采集」时，同时关闭全量采集并隐藏「追溯码」列。</p>
+            </section>
+            <section>
+              <h3>提醒与保存</h3>
+              <p>勾选「开启」可演示未入库码使用提醒。切换页面即可体验最新设置。点击「保存」后，此浏览器刷新页面时会恢复已保存的配置。</p>
+            </section>
+            <section>
+              <h3>码上放心开通</h3>
+              <p>点击「免费开通」打开弹框。企业 ID 为必填项，可用演示值提交。点击「开通」会显示演示反馈，点击「取消」或右上角的 × 可关闭弹框。</p>
+              <p>点击「如何找到码上放心企业ID」打开帮助弹框。图中红框标出「任务中心 → API服务」列表中的 refEntId。关闭帮助弹框后可继续填写企业 ID。</p>
+            </section>
+            <section>
+              <h3>入驻教程、API绑定教程与消息通知</h3>
+              <p>点击「如何入驻并绑定API？」或帮助弹框里的「入驻教程」，会在新标签页打开入驻图文教程。点击「如何查找企业唯一标识」弹框里的「API绑定教程」，会在新标签页打开绑定教程，原弹框保留。</p>
+              <p>绑定教程展示从商家后台的「任务中心」进入「API服务」、绑定API、复制refEntId，并回到仲圣的追溯码设置填写企业ID的流程。教程中的AppKey为示例。</p>
+              <p>在任一教程顶部点击「返回」，当前标签页会切换到仲圣大脑的「消息通知」。通知可向下滚动，点击「查看详情」可查看该条的标题和发布时间。</p>
+            </section>
+          </div>
+          <div data-notes="inbound-orders" hidden>
+            <section>
+              <h3>开启入库采集</h3>
+              <p>在「追溯码设置」勾选「入库采集」后，入库单药品明细在「有效日期」和「操作」之间显示「追溯码」列。取消勾选时隐藏此列，并同时关闭全量采集校验。</p>
+              <p>仅开启「入库采集」时，追溯码为选填。即使整单没有录入追溯码，满足供应商、药品和数量等原有入库条件后，也可以点击「确定入库」。</p>
+            </section>
+            <section>
+              <h3>手动录入和扫码枪录入</h3>
+              <p>点击草稿中对应药品行的「追溯码」单元格，输入框会自动聚焦。手动输入或粘贴一条码后，按回车或点击「添加」。使用键盘模式的扫码枪时，扫描后由扫码枪发送回车即可录入，未配置回车后缀时可手动按回车。</p>
+              <p>录入成功后，追溯码添加到当前药品行，输入框清空以便继续扫码。同一入库单内的重复码会被拒绝。录错的码可在弹框中移除。点击「完成」返回明细，「已采」条数随录入和移除同步更新。已入库单据可查看已录入的码。</p>
+            </section>
+            <section>
+              <h3>入库数量校验</h3>
+              <p>同时开启「入库采集」和「采购入库必须全量采集追溯码」后，点击「确定入库」时逐条药品明细核对。每条码计 1 条，同一药品的不同明细行分别核对。每一行的追溯码条数都必须等于该行的入库数量。</p>
+              <p>少录或多录都会拦截入库，单据保留为草稿，并提示第一条数量不一致的药品及其已采条数、入库数量。补录或移除多余的码后，再点击「确定入库」。例如某行入库 2 瓶，录入 1 条或 3 条均无法入库，录入 2 条不同的码才符合要求。</p>
+            </section>
+          </div>
+          <div data-notes="drug-catalog" class="drug-catalog-notes" hidden>
+            <section>
+              <h3>在库存中将「无码」改为「有码」</h3>
+              <p>药品在库存内标记为「无码」后，如果包装上已有可正常扫描的追溯码，可以在药品目录恢复「有码」标识。</p>
+              <ol>
+                <li>进入「库存」的「药品目录」，按药品名称搜索，确认规格和生产厂家后，点击药品名称打开编辑弹框。</li>
+                <li>在「基础」区域找到「药品标识码（追溯码前7位）」，将下拉选项从「无码」改为「有码」，填入该药品包装上追溯码的前 7 位。</li>
+                <li>点击「保存」，库存内的药品标识即更新为「有码」。重新打开该药品可核对保存结果。</li>
+              </ol>
+            </section>
+            <section>
+              <h3>申请退出医保追溯码白名单</h3>
+              <p>如果药品已登记在医保追溯码无码白名单中，需要在医保信息平台提交「退出 / 删除」申请。库存中保存「有码」只更新库存标识，白名单状态以医保经办审核结果为准。</p>
+              <ol>
+                <li>登录医保信息平台，进入「追溯码白名单管理」模块。</li>
+                <li>查询并找到该药品的白名单记录，核对药品信息。</li>
+                <li>点击「退出 / 删除」，填写理由「<strong>现已赋码、可正常扫码追溯</strong>」。必要时上传能够清楚显示追溯码的药品包装照片。</li>
+                <li>提交申请，等待医保经办审核。审核通过后，该条记录才会从无码白名单移除，药品也随之解除医保侧的「无追溯」标记。</li>
+              </ol>
+            </section>
+          </div>
+          <div data-notes="pharmacy" hidden>
+            <section>
+              <h3>发药时采集追溯码</h3>
+              <p>在「追溯码设置」勾选「发药采集」时，系统会自动选中「发药时触发」。开启后，发药时将弹窗提醒采集追溯码。</p>
+            </section>
+            <section>
+              <h3>追溯码录入方式</h3>
+              <p>使用扫码枪扫描后，追溯码会在输入框中停留 1 秒，再自动回填到对应药品的「追溯码」栏。手动输入或复制粘贴追溯码后，须按回车键，才会回填到对应药品的「追溯码」栏。</p>
+            </section>
+            <section>
+              <h3>成药追溯码校验</h3>
+              <p>成药每销售 1 盒，须录入 1 条追溯码。销售盒数与已录入的追溯码条数不一致时，无法完成发药。</p>
+              <p>系统会提示核对追溯码。若有药品尚未录齐，系统会定位到其中一项，并提示补录。</p>
+            </section>
+            <section>
+              <h3>中药追溯码校验</h3>
+              <p>按克销售的中药，无论销售多少克，每个药品项目只需录入 1 条追溯码。</p>
+              <p>若有中药项目未录入追溯码，无法完成发药。系统会定位到其中一个未录入的药品项目，并提示补录。</p>
+            </section>
+            <section>
+              <h3>发药确认</h3>
+              <p>在追溯码采集弹框点击「完成」，采集弹框先关闭，再打开「发药」确认弹框。核对患者、诊断和本次发药内容后，点击「确定」完成发药。勾选「同时打印」可在确认后打开打印窗口。</p>
+              <p>在「发药」确认弹框点击「取消」或右上角的 ×，会重新打开采集弹框并保留已录入的追溯码。</p>
+            </section>
+            <section>
+              <h3>退药时采集追溯码</h3>
+              <p>打开已发药的单据，点击「退药」。首次打开时，「待退药项目」列表为空。录入本单已发药的追溯码后，列表会显示对应药品。</p>
+              <p>同一药品的多条码会合并到一行，在「追溯码」栏逐条显示，并累计「待退数量」。复制粘贴后按回车回填。</p>
+              <p>退药按原发药单办理。每次只处理一张发药单，每种药品的退药数量不得超过该单上该药品的发药数量。例如，张三当天有两张发药单，第一张发了甘草，第二张发了地龙。如需退回两种药品，应分别打开对应发药单，各办理一次退药。</p>
+              <p>可用下方测试码完成默认单据的发药，再录入两条阿司匹林的码，核对一行显示两条码和 2 瓶待退数量。点击「完成」后可在操作记录查看本次退药。</p>
+            </section>
+            <section>
+              <h3>测试追溯码</h3>
+              <p>打开默认的 15:51 发药单，点击「发药」。逐条复制下方测试码，粘贴到输入框后按回车，核对回填的药品行和「已采」数量。录齐后依次点击「完成」「确定」。</p>
+              <dl class="examples pharmacy-test-codes">
+                <div>
+                  <dt>阿司匹林 · 3 瓶，每条录入 1 瓶</dt>
+                  <dd data-pharmacy-test-codes="aspirin"></dd>
+                </div>
+                <div>
+                  <dt>石膏贴敷 · 一条采集 150 g</dt>
+                  <dd data-pharmacy-test-codes="gypsum"></dd>
+                </div>
+                <div>
+                  <dt>半夏贴敷 · 一条采集 150 g</dt>
+                  <dd data-pharmacy-test-codes="pinellia"></dd>
+                </div>
+                <div>
+                  <dt>热咳贴敷 · 撤销「无追溯码」标记后可采集 150 g</dt>
+                  <dd data-pharmacy-test-codes="cough"></dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>

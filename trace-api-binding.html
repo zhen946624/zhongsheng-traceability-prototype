@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>追溯码-码上放心API绑定教程</title>
+    <link rel="stylesheet" crossorigin href="/zhongsheng-traceability-prototype/assets/trace-enrollment-j3gYKeq-.css">
+  </head>
+  <body>
+    <div class="enrollment-page binding-guide">
+      <header class="enrollment-brand">
+        <span class="enrollment-brand-name">仲圣</span><span>数字医疗云</span>
+      </header>
+      <nav class="enrollment-nav" aria-label="教程导航">
+        <a href="./notifications.html">返回</a>
+      </nav>
+      <main>
+        <h1>追溯码-码上放心API绑定教程</h1>
+        <p class="enrollment-meta"><time datetime="2026-12-02T15:34:06+08:00">2026-12-02 15:34:06</time> 阅读 10343</p>
+
+        <section class="guide-step" aria-labelledby="merchant-login">
+          <h2 id="merchant-login">1. 登录进入码上放心商家后台</h2>
+          <img src="/zhongsheng-traceability-prototype/assets/merchant-login-D8QHFPqe.png" width="605" height="262" alt="码上放心首页右上角的商家后台入口">
+        </section>
+        <section class="guide-step" aria-labelledby="api-services">
+          <h2 id="api-services">2. 进入「任务中心-API服务」</h2>
+          <img src="/zhongsheng-traceability-prototype/assets/api-services-jBa5YwbS.png" width="605" height="294" alt="商家后台的任务中心菜单和 API 服务列表">
+        </section>
+        <section class="guide-step" aria-labelledby="bind-api">
+          <h2 id="bind-api">3. 点击「绑定API」，在弹窗中输入：</h2>
+          <p class="binding-guide-fields">
+            Appkey：35024203<br>
+            Appkey归属情况：选择「由服务商提供的AppKey」<br>
+            AppKey授权的使用场景：建议全选<br>
+            接口报错通知人姓名、电话：机构自行填写
+          </p>
+          <p>然后点击「绑定」按钮</p>
+          <img src="/zhongsheng-traceability-prototype/assets/binding-dialog-DQSV74w2.png" width="605" height="406" alt="绑定 API 弹窗中的 AppKey、使用场景和联系人字段">
+        </section>
+        <section class="guide-step binding-guide-reference" aria-labelledby="copy-reference">
+          <h2 id="copy-reference">4. 完成绑定，复制refEntId字符串到剪贴板中，后续在仲圣内开通时需要填写</h2>
+          <img src="/zhongsheng-traceability-prototype/assets/reference-id-GzhHzf-b.png" width="605" height="157" alt="绑定列表中以红框标出的 refEntId 字段">
+        </section>
+        <section class="guide-step" aria-labelledby="open-activation">
+          <h2 id="open-activation">5. 在仲圣系统追溯码设置页面，找到码上放心模块，点击「免费开通」</h2>
+          <img src="/zhongsheng-traceability-prototype/assets/trace-settings-YXiQR7ZF.png" width="605" height="229" alt="追溯码设置页面中的免费开通按钮">
+        </section>
+        <section class="guide-step" aria-labelledby="activate">
+          <h2 id="activate">6. 在弹窗中粘贴第4步中复制的refEntId字符串到输入框中，然后点击「开通」按钮即可</h2>
+          <img src="/zhongsheng-traceability-prototype/assets/activation-dialog-DLSV_MMR.png" width="605" height="308" alt="码上放心开通弹窗中的企业 ID 输入框">
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
