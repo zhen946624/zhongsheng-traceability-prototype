@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>库存单据如何采集追溯码</title>
+    <link rel="stylesheet" crossorigin href="/zhongsheng-traceability-prototype/assets/trace-enrollment-j3gYKeq-.css">
+    <link rel="stylesheet" crossorigin href="/zhongsheng-traceability-prototype/assets/inbound-trace-guide-Cz1r_M9K.css">
+  </head>
+  <body>
+    <div class="enrollment-page inbound-guide">
+      <header class="enrollment-brand">
+        <span class="enrollment-brand-name">仲圣</span><span>数字医疗云</span>
+      </header>
+      <nav class="enrollment-nav" aria-label="教程导航">
+        <a href="./notifications.html">返回</a>
+      </nav>
+      <main class="inbound-order-notes">
+        <h1>库存单据如何采集追溯码</h1>
+        <p>领用单、退货单、报损单和盘点单的药品明细均可按行采集追溯码。</p>
+        <section aria-labelledby="stock-guide-entry">
+          <h2 id="stock-guide-entry">打开浮框并录入</h2>
+          <ol>
+            <li>打开草稿单据，在对应药品行、操作列左侧点击「未采集」。</li>
+            <li>在浮框内扫码、手动输入或粘贴追溯码，按回车提交。键盘模式的扫码枪可使用回车后缀。</li>
+            <li>首次录入时核对商品，点击「确定」关联追溯码前 7 位，并登记 1 个对应计量单位。再次录入已关联当前商品的新码时，可自动登记。</li>
+          </ol>
+        </section>
+        <section aria-labelledby="stock-guide-correction">
+          <h2 id="stock-guide-correction">重复采集和更正</h2>
+          <ul>
+            <li>同一行再次录入同一码时，弹框会要求核对该码对应的总采集数量。确认可重复使用上层包装的码后，填写总数量，再点「确定」或按 F8。</li>
+            <li>码已关联其他商品时，先核对关联商品。选错药品行可点「取消本次采集」，确认关联有误可点「解除关联」，然后重新采集。</li>
+            <li>同一码已出现在本单其他行时，可先在原行移除。浮框支持改数量、逐条移除和「全部删除」。</li>
+            <li>点击「商品无追溯码？」可查看药品档案中的「无码」设置方法。</li>
+          </ul>
+        </section>
+        <section aria-labelledby="stock-guide-finish">
+          <h2 id="stock-guide-finish">核对并完成单据</h2>
+          <ul>
+            <li>领用单选择批次，核对出库数量后点击「确认出库」。</li>
+            <li>退货单选择供应商和批次，核对退货数量后点击「确定退货」。</li>
+            <li>报损单选择批次和报损原因，核对数量后点击「确定出库」。</li>
+            <li>盘点单选择批次，填写盘点数量并核对盈亏后点击「完成盘点」。</li>
+          </ul>
+          <p>完成后的单据可点击「已采集」查看每条追溯码及其数量。原型中这四类单据的追溯码为选填。</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="库存追溯码交互原型与操作说明">
     <title>追溯码 · 原型与交互说明</title>
-    <script type="module" crossorigin src="/zhongsheng-traceability-prototype/assets/directory-CdDb7nsm.js"></script>
+    <script type="module" crossorigin src="/zhongsheng-traceability-prototype/assets/directory-CsU8LVQT.js"></script>
     <link rel="modulepreload" crossorigin href="/zhongsheng-traceability-prototype/assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="/zhongsheng-traceability-prototype/assets/pharmacy-test-codes-Di7jF_Fx.js">
     <link rel="stylesheet" crossorigin href="/zhongsheng-traceability-prototype/assets/directory-DJ3T2Xp-.css">
@@ -145,6 +145,75 @@
               </ol>
             </section>
           </div>
+          <div data-notes="requisition-orders" class="inbound-order-notes" hidden>
+            <section>
+              <h3>领用单采集入口</h3>
+              <p>选中一张草稿，在药品明细「操作」前的「追溯码」列点击「未采集」。演示时可在「积雪草」行录入 <code>90010010000000000001</code>。</p>
+            </section>
+            <div data-stock-capture-steps></div>
+            <section>
+              <h3>核对并完成单据</h3>
+              <p>选择领用人和药品批次，填写出库数量，核对已采集数量后点击「确认出库」。已出库后，点击「已采集」可只读查看。</p>
+              <p>该单据在原型中支持选填追溯码。</p>
+            </section>
+          </div>
+          <div data-notes="return-orders" class="inbound-order-notes" hidden>
+            <section>
+              <h3>退货单采集入口</h3>
+              <p>选中一张草稿，在药品明细「操作」前的「追溯码」列点击「未采集」。演示时可在「醋五灵脂」行录入 <code>90010020000000000001</code>。</p>
+            </section>
+            <div data-stock-capture-steps></div>
+            <section>
+              <h3>核对并完成单据</h3>
+              <p>选择供应商和药品批次，填写退货数量，核对已采集数量后点击「确定退货」。已退货后，点击「已采集」可只读查看。</p>
+              <p>该单据在原型中支持选填追溯码。</p>
+            </section>
+          </div>
+          <div data-notes="loss-orders" class="inbound-order-notes" hidden>
+            <section>
+              <h3>报损单采集入口</h3>
+              <p>选中一张草稿，在药品明细「操作」前的「追溯码」列点击「未采集」。演示时可在「醋五灵脂」行录入 <code>90010020000000000001</code>。</p>
+            </section>
+            <div data-stock-capture-steps></div>
+            <section>
+              <h3>核对并完成单据</h3>
+              <p>选择批次和报损原因，填写出库数量，核对已采集数量后点击「确定出库」。已出库后，点击「已采集」可只读查看。</p>
+              <p>该单据在原型中支持选填追溯码。</p>
+            </section>
+          </div>
+          <div data-notes="count-orders" class="inbound-order-notes" hidden>
+            <section>
+              <h3>盘点单采集入口</h3>
+              <p>选中一张草稿，在药品明细「操作」前的「追溯码」列点击「未采集」。演示时可在「醋五灵脂」行录入 <code>90010020000000000001</code>。</p>
+            </section>
+            <div data-stock-capture-steps></div>
+            <section>
+              <h3>核对并完成单据</h3>
+              <p>选择批次，填写盘点数量，核对盈亏和已采集数量后点击「完成盘点」。完成或终止后，点击「已采集」可只读查看。</p>
+              <p>该单据在原型中支持选填追溯码。</p>
+            </section>
+          </div>
+          <template id="stock-order-trace-notes">
+            <section>
+              <h3>录入并关联商品</h3>
+              <ol>
+                <li>在浮框中扫码，或手动输入、粘贴后按回车。键盘模式的扫码枪可配置回车后缀。需要帮助时，点击「查看」打开采集教程。</li>
+                <li>首次录入未关联的码时，核对当前商品名称、规格和厂家，再点「确定」。系统关联追溯码前 7 位，并登记 1 个对应计量单位。后续录入已关联该商品的新码时可自动登记。</li>
+              </ol>
+            </section>
+            <section>
+              <h3>处理关联错误与重复采集</h3>
+              <ul>
+                <li>若提示追溯码已关联其他商品，核对是否选错药品行。可点「取消本次采集」，或确认原关联有误后点「解除关联」，再重新扫码并确认商品。</li>
+                <li>同一行再次录入同一码会打开「采集相同追溯码」。使用上层包装的码时，填写该码对应的总采集数量后点击「确定」或按 F8。同一码已在本单其他行录入时，先在原行移除。</li>
+                <li>在「已采集」浮框可以修改数量、逐条移除或「全部删除」。数量修改后移开焦点即可生效。</li>
+              </ul>
+            </section>
+            <section>
+              <h3>商品无追溯码</h3>
+              <p>点击浮框底部的「商品无追溯码？」查看提示。确认商品没有追溯码后，可在支持编辑的药品档案中将「药品标识码」改为「无码」并保存。</p>
+            </section>
+          </template>
           <div data-notes="drug-catalog" class="drug-catalog-notes" hidden>
             <section>
               <h3>在库存中将「无码」改为「有码」</h3>
