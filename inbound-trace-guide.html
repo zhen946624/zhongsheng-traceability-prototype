@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>采购入库如何采集追溯码</title>
-    <link rel="stylesheet" crossorigin href="/zhongsheng-traceability-prototype/assets/inboundTraceGuide-CqxONFvL.css">
+    <link rel="stylesheet" crossorigin href="/zhongsheng-traceability-prototype/assets/inboundTraceGuide-Cz1r_M9K.css">
     <link rel="stylesheet" crossorigin href="/zhongsheng-traceability-prototype/assets/trace-enrollment-j3gYKeq-.css">
   </head>
   <body>
@@ -21,39 +21,29 @@
 
         <section aria-labelledby="enable-collection">
           <h2 id="enable-collection">开启采集功能</h2>
-          <p>在【管理-追溯码采集】模块，开启【采购入库采集】功能。</p>
-          <figure class="inbound-guide-figure" role="img" aria-label="追溯码采集设置页面，红框标出采购入库采集开关及菜单入口">
-            <div class="inbound-guide-crop" style="--crop-top: 297; --crop-height: 380">
-              <img src="/zhongsheng-traceability-prototype/assets/guide-start-BWBiRqKX.png" alt="">
-              <span class="inbound-guide-figure-brand" aria-hidden="true">仲圣</span>
-            </div>
+          <p>在「库存」的「追溯码设置」中勾选「入库采集」，按需勾选「采购入库必须全量采集追溯码」，然后点击「保存」。</p>
+          <figure class="inbound-guide-figure">
+            <img src="/zhongsheng-traceability-prototype/assets/current-settings-CZe2pdHI.png" width="1080" height="760"
+              alt="追溯码设置页面，入库采集和采购入库必须全量采集追溯码已勾选并保存">
           </figure>
         </section>
 
         <section aria-labelledby="collect-products">
           <h2 id="collect-products">采集入库商品追溯码</h2>
-          <p>入库人员用扫码枪，依次扫描本次入库商品包装盒上的追溯码（<span class="guide-warning">注意：同一个药入库多盒时，要扫多个追溯码</span>）。支持连续扫码（无需点击激活追溯码采集单元格），系统将根据追溯码的产品标识码与商品档案的绑定关系，自动将追溯码采集到对应商品上，避免误采、漏采的情况。</p>
-          <figure class="inbound-guide-figure" role="img" aria-label="采购入库单上的追溯码列，显示未采集、已采集和无需采集的示例">
-            <div class="inbound-guide-crop" style="--crop-top: 796; --crop-height: 104">
-              <img src="/zhongsheng-traceability-prototype/assets/guide-start-BWBiRqKX.png" alt="">
-            </div>
-            <div class="inbound-guide-crop" style="--crop-top: 0; --crop-height: 407">
-              <img src="/zhongsheng-traceability-prototype/assets/guide-middle-C1B7lIcD.png" alt="">
-            </div>
+          <p>在入库单中，点击对应药品行的「未采集」，在浮框内扫码或手动输入后按回车。首次录入时核对并确认关联商品，同一行可连续采集。<span class="guide-warning">同一药品入库多盒时，逐盒采集包装上的追溯码。</span></p>
+          <figure class="inbound-guide-figure">
+            <img src="/zhongsheng-traceability-prototype/assets/current-collection-CengY5_j.png" width="1340" height="735"
+              alt="入库单打开奥氮平片录码浮框，显示已采集一盒及对应追溯码">
           </figure>
         </section>
 
         <section aria-labelledby="collection-warnings">
           <h2 id="collection-warnings">采集追溯码风险提醒</h2>
-          <p>系统将智能检测并提醒出风险，避免漏采、误采、重复入库采集等可能存在不符合监管要求的情况。鼠标移动到异常追溯码上，可查看具体风险内容。</p>
+          <p>开启全量采集后，确认入库时会提示已采数量与入库数量不一致的药品。录入已关联其他商品的码时，浮框会提示关联商品，可取消本次采集，或在确认原关联有误后解除关联。</p>
           <p>注意：系统提醒并不保证能覆盖所有风险，具体以当地医保监管要求为准。</p>
-          <figure class="inbound-guide-figure" role="img" aria-label="追溯码采集浮框中的数量不匹配和非本商品提醒">
-            <div class="inbound-guide-crop" style="--crop-top: 526; --crop-height: 8">
-              <img src="/zhongsheng-traceability-prototype/assets/guide-middle-C1B7lIcD.png" alt="">
-            </div>
-            <div class="inbound-guide-crop" style="--crop-top: 0; --crop-height: 518">
-              <img src="/zhongsheng-traceability-prototype/assets/guide-end-BWNfbiH3.png" alt="">
-            </div>
+          <figure class="inbound-guide-figure">
+            <img src="/zhongsheng-traceability-prototype/assets/current-warning-BHN3OJw0.png" width="1340" height="735"
+              alt="入库单同时展示采集数量不一致的校验提示，以及追溯码关联了其他商品的弹框">
           </figure>
         </section>
 
