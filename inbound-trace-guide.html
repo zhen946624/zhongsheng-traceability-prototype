@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>采购入库如何采集追溯码</title>
+    <link rel="stylesheet" crossorigin href="/zhongsheng-traceability-prototype/assets/inboundTraceGuide-CqxONFvL.css">
+    <link rel="stylesheet" crossorigin href="/zhongsheng-traceability-prototype/assets/trace-enrollment-j3gYKeq-.css">
+  </head>
+  <body>
+    <div class="enrollment-page inbound-guide">
+      <header class="enrollment-brand">
+        <span class="enrollment-brand-name">仲圣</span><span>数字医疗云</span>
+      </header>
+      <nav class="enrollment-nav" aria-label="教程导航">
+        <a href="./notifications.html">返回</a>
+      </nav>
+      <main>
+        <h1>采购入库如何采集追溯码</h1>
+        <p class="enrollment-meta"><time datetime="2024-08-31T11:23:26+08:00">2024-08-31 11:23:26</time> 阅读 106288</p>
+
+        <section aria-labelledby="enable-collection">
+          <h2 id="enable-collection">开启采集功能</h2>
+          <p>在【管理-追溯码采集】模块，开启【采购入库采集】功能。</p>
+          <figure class="inbound-guide-figure" role="img" aria-label="追溯码采集设置页面，红框标出采购入库采集开关及菜单入口">
+            <div class="inbound-guide-crop" style="--crop-top: 297; --crop-height: 380">
+              <img src="/zhongsheng-traceability-prototype/assets/guide-start-BWBiRqKX.png" alt="">
+              <span class="inbound-guide-figure-brand" aria-hidden="true">仲圣</span>
+            </div>
+          </figure>
+        </section>
+
+        <section aria-labelledby="collect-products">
+          <h2 id="collect-products">采集入库商品追溯码</h2>
+          <p>入库人员用扫码枪，依次扫描本次入库商品包装盒上的追溯码（<span class="guide-warning">注意：同一个药入库多盒时，要扫多个追溯码</span>）。支持连续扫码（无需点击激活追溯码采集单元格），系统将根据追溯码的产品标识码与商品档案的绑定关系，自动将追溯码采集到对应商品上，避免误采、漏采的情况。</p>
+          <figure class="inbound-guide-figure" role="img" aria-label="采购入库单上的追溯码列，显示未采集、已采集和无需采集的示例">
+            <div class="inbound-guide-crop" style="--crop-top: 796; --crop-height: 104">
+              <img src="/zhongsheng-traceability-prototype/assets/guide-start-BWBiRqKX.png" alt="">
+            </div>
+            <div class="inbound-guide-crop" style="--crop-top: 0; --crop-height: 407">
+              <img src="/zhongsheng-traceability-prototype/assets/guide-middle-C1B7lIcD.png" alt="">
+            </div>
+          </figure>
+        </section>
+
+        <section aria-labelledby="collection-warnings">
+          <h2 id="collection-warnings">采集追溯码风险提醒</h2>
+          <p>系统将智能检测并提醒出风险，避免漏采、误采、重复入库采集等可能存在不符合监管要求的情况。鼠标移动到异常追溯码上，可查看具体风险内容。</p>
+          <p>注意：系统提醒并不保证能覆盖所有风险，具体以当地医保监管要求为准。</p>
+          <figure class="inbound-guide-figure" role="img" aria-label="追溯码采集浮框中的数量不匹配和非本商品提醒">
+            <div class="inbound-guide-crop" style="--crop-top: 526; --crop-height: 8">
+              <img src="/zhongsheng-traceability-prototype/assets/guide-middle-C1B7lIcD.png" alt="">
+            </div>
+            <div class="inbound-guide-crop" style="--crop-top: 0; --crop-height: 518">
+              <img src="/zhongsheng-traceability-prototype/assets/guide-end-BWNfbiH3.png" alt="">
+            </div>
+          </figure>
+        </section>
+
+        <section class="inbound-guide-faq" aria-labelledby="collection-faq">
+          <h2 id="collection-faq">常见问题</h2>
+          <dl>
+            <dt>问：哪些类型的入库商品需要采集追溯码？</dt>
+            <dd>遵循“有码则采、应采尽采、应扫尽扫”的原则。截图所述要求涉及西药、中成药、器械耗材。各地监管要求可能不同，可咨询当地医保部门确定具体要求。</dd>
+
+            <dt>问：药品/耗材包装上没有追溯码，如何处理？</dt>
+            <dd>
+              <p>各地医保要求不同，教程列出以下两种情况。</p>
+              <p>情况一：无需采集。如果确定药品/耗材包装上无追溯码，可按当地要求处理系统【未采集追溯码】的风险提醒。</p>
+              <p>情况二：需要采集特殊的“无码标识”。可在库存档案中将【追溯码-产品标识码】修改为无码。后续发药、入库时无需再扫码采集，系统将自动上传无码标识。</p>
+              <p>如当地要求上传特殊的“无码标识”，且库存档案尚未支持无码设置，可通过 1V1 客服渠道反馈当地要求。</p>
+            </dd>
+
+            <dt>问：药品/耗材整件外包装上有追溯码，整件中每盒也有追溯码，该采集哪个？</dt>
+            <dd>采集件装中每盒的追溯码（即最小包装单位上的追溯码）。入库 30 盒，则采集 30 个追溯码。</dd>
+
+            <dt>问：入库采集了，发药还要来采集吗？</dt>
+            <dd>需要。通过追溯码记录每盒药品从生产、机构采购到发给患者的全链路，以实现药品质量监管，并减少重复销售、串换销售的情况。</dd>
+
+            <dt>问：追溯码采集需要购买何种扫码枪？</dt>
+            <dd>因为耗材追溯码较多为二维码，建议采购可同时支持扫描条形码、二维码的扫码枪。</dd>
+          </dl>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
